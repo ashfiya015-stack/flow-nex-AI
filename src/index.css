@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Unslop Graphite neutral ramp */
+  --color-bg-sidebar: #0F0F10;
+  --color-bg-main: #141415;
+  --color-bg-card: #19191B;
+  --color-bg-elevated: #232325;
+  --color-hairline: rgba(237, 237, 237, 0.08);
+  --color-text-primary: #EDEDED;
+  --color-text-secondary: #A1A1A6;
+  --color-text-muted: #85858B;
+
+  /* Single restrained signal accent + toned semantic hues */
+  --color-accent: #22D3EE;
+  --color-success: #4CC38A;
+  --color-warning: #E5A93C;
+  --color-critical: #E5484D;
+
+  /* Legacy alias overrides so existing modules shift to graphite quietly */
+  --color-cyan-primary: #22D3EE;
+  --color-blue-secondary: #60A5FA;
+  --color-purple-accent: #A1A1A6;
+}
+
+:root {
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #141415;
+    color: #EDEDED;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141415;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2C2E;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A3D;
+}
+
+/* Graphite overrides for Leaflet */
+.leaflet-container {
+  background: #0F0F10 !important;
+  font-family: "IBM Plex Sans", sans-serif !important;
+}
+
+.flownex-dark-tiles {
+  filter: grayscale(100%) invert(94%) contrast(92%) brightness(82%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #19191B !important;
+  color: #EDEDED !important;
+  border: 1px solid rgba(237, 237, 237, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 10px !important;
+}
+
+.leaflet-popup-close-button {
+  color: #A1A1A6 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #EDEDED !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(15, 15, 16, 0.84) !important;
+  color: #85858B !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #A1A1A6 !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #19191B !important;
+  color: #EDEDED !important;
+  border-color: rgba(237, 237, 237, 0.12) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #232325 !important;
+  color: #EDEDED !important;
+}
+
+.flownex-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+  }
+
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-card {
+    background: #ffffff !important;
+    color: #171717 !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
