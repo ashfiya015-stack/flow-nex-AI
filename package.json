@@ -1,0 +1,31 @@
+{
+  "name": "flownex-ai-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "homepage": "https://flow-nex-ai.vercel.app/",
+  "type": "module",
+  "description": "FlowNex AI — Intelligent Traffic. Smarter Cities. Interactive urban traffic intelligence command center frontend.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "framer-motion": "^12.0.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.1.5",
+    "recharts": "^3.11.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.1.0"
+  }
+}
